@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultJig</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">×</span>
+      <div>
+        <h1>MultJig</h1>
+        <p class="tagline">Step-by-step help for stacked multiplication. You do the math, one small step at a time.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card setup" aria-labelledby="setup-title">
+      <h2 id="setup-title" class="visually-hidden">Choose a problem</h2>
+      <form id="problem-form" class="problem-form" novalidate>
+        <label class="num-field">
+          <span>Top number</span>
+          <input id="in-a" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="e.g. 347">
+        </label>
+        <span class="times" aria-hidden="true">×</span>
+        <label class="num-field">
+          <span>Bottom number</span>
+          <input id="in-b" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="e.g. 26">
+        </label>
+        <div class="setup-buttons">
+          <button type="submit" class="btn primary">Let's go!</button>
+          <button type="button" id="random-btn" class="btn">Surprise me</button>
+        </div>
+      </form>
+      <p id="setup-msg" class="setup-msg" role="status"></p>
+    </section>
+
+    <section id="workspace" class="workspace" hidden>
+      <div class="card board">
+        <div id="grid" class="grid" aria-label="Your multiplication problem"></div>
+        <div class="progress">
+          <div class="bar"><span id="bar-fill"></span></div>
+          <span id="progress-text"></span>
+        </div>
+      </div>
+
+      <aside id="coach" class="card coach" aria-live="polite"></aside>
+
+      <section class="card worklog">
+        <h3>My work</h3>
+        <ol id="log"></ol>
+      </section>
+    </section>
+
+    <details class="card help">
+      <summary>How MultJig works</summary>
+      <p>
+        A <b>jig</b> is a tool woodworkers use to hold things in the right shape while <em>they</em> do the cutting.
+        MultJig keeps your digits in the right columns and tells you what to do next, but <b>you</b> do every bit of the math.
+      </p>
+      <p>For each digit of the bottom number, repeat four moves, right to left:</p>
+      <ol class="moves">
+        <li><b>Multiply</b> one bottom digit by one top digit.</li>
+        <li><b>Add</b> the carry, if there is one.</li>
+        <li><b>Write</b> the ones digit in the row.</li>
+        <li><b>Carry</b> the tens digit over the next top digit.</li>
+      </ol>
+      <p class="mnemonic">Memory trick: <b>M</b>any <b>A</b>nts <b>W</b>ear <b>C</b>apes 🐜 (Multiply, Add, Write, Carry)</p>
+      <p>Each new row starts one place further left, so you fill the empty places with <b>placeholder zeros</b>. When every row is done, add the rows up one column at a time.</p>
+      <p class="key">
+        Colors:
+        <span class="chip chip-a">top digit</span>
+        <span class="chip chip-b">bottom digit</span>
+        <span class="chip chip-c">carry</span>
+        <span class="chip chip-p">adding</span>
+        <span class="chip chip-target">your turn</span>
+      </p>
+    </details>
+  </main>
+
+  <script src="js/jig.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
